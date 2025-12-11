@@ -1,7 +1,7 @@
-# Organ Donation & Volunteer Platform
+# SevaHub - Organ Donation & Volunteer Platform
 
 ## Overview
-A full-stack organ donation and volunteer matching platform that connects helpers (volunteers and organ donors) with people in need. The platform uses Replit Auth for authentication and PostgreSQL for data persistence.
+A full-stack organ donation and volunteer matching platform that connects helpers (volunteers and organ donors) with people in need. The platform uses Replit Auth for authentication and Neon PostgreSQL for data persistence.
 
 ## Purpose
 Enable users to:
@@ -12,7 +12,7 @@ Enable users to:
 
 ## Current State
 - **Authentication**: Complete with Replit Auth
-- **Database**: PostgreSQL with users, volunteers, donors, needy requests, and alerts tables
+- **Database**: Neon PostgreSQL with users, volunteers, donors, needy requests, events, and alerts tables
 - **Frontend**: Landing page, role selection, registration forms, and dashboards
 - **Backend**: All API endpoints for CRUD operations, matching logic, and alert generation
 
@@ -37,7 +37,7 @@ Enable users to:
 
 ### Key Technologies
 - **Frontend**: React, TypeScript, TanStack Query, Wouter, Tailwind CSS, Shadcn UI
-- **Backend**: Express, PostgreSQL, Drizzle ORM
+- **Backend**: Express, Neon PostgreSQL, Drizzle ORM
 - **Auth**: Replit OpenID Connect
 
 ### Database Schema
@@ -45,6 +45,7 @@ Enable users to:
 - `volunteers` - Volunteer registration data (name, availability, support types)
 - `donors` - Donor registration data (name, donation types, blood type)
 - `needyRequests` - Help requests from users seeking assistance
+- `events` - Events connecting helpers with those in need
 - `alerts` - Match notifications sent to helpers
 
 ## User Flows
@@ -54,9 +55,10 @@ Enable users to:
 4. **Needy Path**: Submit help request → Dashboard with matching progress
 
 ## Recent Changes
-- Fixed age field validation in needy request form using z.preprocess with custom onChange handler
-- Implemented automatic matching logic that finds helpers by location and requirement type
-- Added alert generation when matches are found
+- Renamed app from "LifeLink" to "SevaHub"
+- Removed email/OTP verification functionality
+- Integrated with user's Neon database (NEON_DATABASE_URL)
+- Fixed age field validation in needy request form
 
 ## User Preferences
 - Healthcare-focused design with professional yet warm aesthetic

@@ -56,7 +56,7 @@ export default function Landing() {
             <div className="w-10 h-10 rounded-md bg-primary flex items-center justify-center">
               <Heart className="w-6 h-6 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-xl">LifeLink</span>
+            <span className="font-semibold text-xl">SevaHub</span>
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle />
@@ -212,7 +212,7 @@ export default function Landing() {
             </div>
             <Button size="lg" asChild data-testid="button-cta-final">
               <a href="/api/login" className="gap-2">
-                Join LifeLink Today <ArrowRight className="w-4 h-4" />
+                Join SevaHub Today <ArrowRight className="w-4 h-4" />
               </a>
             </Button>
           </div>
@@ -227,7 +227,7 @@ export default function Landing() {
                 <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
                   <Heart className="w-4 h-4 text-primary-foreground" />
                 </div>
-                <span className="font-semibold">LifeLink</span>
+                <span className="font-semibold">SevaHub</span>
               </div>
               <p className="text-sm text-muted-foreground">
                 Connecting donors, volunteers, and those in need since 2024.
@@ -252,8 +252,8 @@ export default function Landing() {
             <div className="space-y-4">
               <h4 className="font-semibold">Contact</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>support@lifelink.org</li>
-                <li>Emergency: 1-800-LIFELINK</li>
+                <li>support@sevahub.org</li>
+                <li>Emergency: 1-800-SEVAHUB</li>
               </ul>
             </div>
           </div>

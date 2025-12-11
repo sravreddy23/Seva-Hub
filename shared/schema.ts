@@ -46,17 +46,6 @@ export const users = pgTable("users", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// OTP verifications table
-export const otpVerifications = pgTable("otp_verifications", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  phone: varchar("phone").notNull(),
-  otpCode: varchar("otp_code", { length: 6 }).notNull(),
-  expiresAt: timestamp("expires_at").notNull(),
-  verified: boolean("verified").default(false),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
 // Volunteers table
 export const volunteers = pgTable("volunteers", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -147,7 +136,6 @@ export const usersRelations = relations(users, ({ many }) => ({
   volunteers: many(volunteers),
   donors: many(donors),
   needyRequests: many(needyRequests),
-  otpVerifications: many(otpVerifications),
 }));
 
 export const volunteersRelations = relations(volunteers, ({ one, many }) => ({
@@ -217,11 +205,6 @@ export const insertAlertSchema = createInsertSchema(alerts).omit({
   createdAt: true,
 });
 
-export const insertOtpVerificationSchema = createInsertSchema(otpVerifications).omit({
-  id: true,
-  createdAt: true,
-});
-
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -241,6 +224,3 @@ export type InsertEvent = z.infer<typeof insertEventSchema>;
 
 export type Alert = typeof alerts.$inferSelect;
 export type InsertAlert = z.infer<typeof insertAlertSchema>;
-
-export type OtpVerification = typeof otpVerifications.$inferSelect;
-export type InsertOtpVerification = z.infer<typeof insertOtpVerificationSchema>;

@@ -5,7 +5,6 @@ import {
   needyRequests,
   events,
   alerts,
-  otpVerifications,
   type User,
   type UpsertUser,
   type Volunteer,
@@ -18,8 +17,6 @@ import {
   type InsertEvent,
   type Alert,
   type InsertAlert,
-  type OtpVerification,
-  type InsertOtpVerification,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, or, ilike, desc } from "drizzle-orm";
@@ -53,10 +50,6 @@ export interface IStorage {
   createAlert(data: InsertAlert): Promise<Alert>;
   getAlertsByRecipientId(recipientId: string): Promise<Alert[]>;
   updateAlert(id: string, data: Partial<Alert>): Promise<Alert | undefined>;
-
-  createOtpVerification(data: InsertOtpVerification): Promise<OtpVerification>;
-  getOtpVerification(phone: string, code: string): Promise<OtpVerification | undefined>;
-  verifyOtp(id: string): Promise<OtpVerification | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -262,34 +255,6 @@ export class DatabaseStorage implements IStorage {
       .where(eq(alerts.id, id))
       .returning();
     return alert;
-  }
-
-  async createOtpVerification(data: InsertOtpVerification): Promise<OtpVerification> {
-    const [otp] = await db.insert(otpVerifications).values(data).returning();
-    return otp;
-  }
-
-  async getOtpVerification(phone: string, code: string): Promise<OtpVerification | undefined> {
-    const [otp] = await db
-      .select()
-      .from(otpVerifications)
-      .where(
-        and(
-          eq(otpVerifications.phone, phone),
-          eq(otpVerifications.otpCode, code),
-          eq(otpVerifications.verified, false)
-        )
-      );
-    return otp;
-  }
-
-  async verifyOtp(id: string): Promise<OtpVerification | undefined> {
-    const [otp] = await db
-      .update(otpVerifications)
-      .set({ verified: true })
-      .where(eq(otpVerifications.id, id))
-      .returning();
-    return otp;
   }
 }
 

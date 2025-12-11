@@ -40,7 +40,7 @@ export default function RoleSelection({ userName }: RoleSelectionProps) {
             <div className="w-10 h-10 rounded-md bg-primary flex items-center justify-center">
               <Heart className="w-6 h-6 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-xl">LifeLink</span>
+            <span className="font-semibold text-xl">SevaHub</span>
           </div>
           <div className="flex items-center gap-2">
             <ThemeToggle />
